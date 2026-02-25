@@ -87,20 +87,24 @@ class ABCD_BitDepthEnhancement:
 
         filename = model_files[model_name]
 
-        # Try to find model in ComfyUI models directory
-        model_dir = Path.home() / "ComfyUI" / "models" / "bit_depth_enhancement" / "abcd"
-        model_path = model_dir / filename
+        # Use ComfyUI's folder_paths to find models directory
+        model_dir = os.path.join(
+            folder_paths.models_dir,
+            "bit_depth_enhancement",
+            "abcd"
+        )
+        model_path = os.path.join(model_dir, filename)
 
-        if not model_path.exists():
+        if not os.path.exists(model_path):
             raise FileNotFoundError(
                 f"Model checkpoint not found: {model_path}\n"
                 f"Please ensure model weights are installed at:\n"
-                f"  ~/ComfyUI/models/bit_depth_enhancement/abcd/{filename}\n"
+                f"  {model_dir}/{filename}\n"
                 f"\n"
                 f"Model weights should have been downloaded during setup."
             )
 
-        return str(model_path)
+        return model_path
 
     def load_model(self, model_name):
         """
